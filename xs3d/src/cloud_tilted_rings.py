@@ -189,7 +189,7 @@ class Ring:
 				f"got '{self.velocity_model}'")
 
 		if self.harmonics is None:
-			self.harmonics = {1: (float(self.v_rot), -float(self.v_rad))}
+			self.harmonics = {1: (float(self.v_rot), float(self.v_rad))}
 
 
 @dataclass
@@ -305,9 +305,9 @@ def _interpolate_rings(rings):
 	fine_rings : list of Ring
 		One Ring per step across the full radial range.
 	"""
-	rings = sorted(rings, key=lambda r: r.radius)
-	radii = np.array([r.radius for r in rings])
-	clouds = np.array([r.nclouds for r in rings])
+	rings	= sorted(rings, key=lambda r: r.radius)
+	radii	= np.array([r.radius for r in rings])
+	clouds	= np.array([r.nclouds for r in rings])
  
 	# interp1d requires at least 2 points.  If only one ring is supplied
 	# return it directly as a single fine ring (no interpolation possible).
@@ -385,7 +385,7 @@ def _interpolate_rings(rings):
 		# consistent with the scalar attributes.
 		v_rot_r = float(interps["v_rot"](r))
 		v_rad_r = float(interps["v_rad"](r))
-		h[1] = (v_rot_r, -v_rad_r)
+		h[1] = (v_rot_r, v_rad_r)
  
 		fine_rings.append(Ring(
 			radius		= float(r),
@@ -573,7 +573,7 @@ class RingBuilder:
 		sin_inc		= np.sin(inc_rad)
 		v_rot_los	= ring.v_rot * np.cos(phi) * sin_inc
 		v_rad_los	= ring.v_rad * np.sin(phi) * sin_inc
-		return ring.v_sys + v_rot_los - v_rad_los
+		return ring.v_sys + v_rot_los + v_rad_los
 
 	def _los_bisymmetric(self, phi, ring):
 		"""

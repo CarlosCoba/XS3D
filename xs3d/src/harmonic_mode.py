@@ -298,7 +298,7 @@ class Harmonic_model:
 			mod_cube_norm*=msk
 
 
-		return mod_cube,best_rings,best_vals_all,result
+		return mod_cube_norm,best_rings,best_vals_all,result
 
 	def run_boost(self,output=None):
 

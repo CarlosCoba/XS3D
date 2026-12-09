@@ -346,7 +346,7 @@ def _set_ring_attr(ring, attr, val):
 			ring.harmonics[m] = (c_m, float(val))
 		if m == 1:
 			ring.v_rot =  ring.harmonics[1][0]
-			ring.v_rad = -ring.harmonics[1][1]
+			ring.v_rad =  ring.harmonics[1][1]
 	else:
 		setattr(ring, attr, float(val))
 
